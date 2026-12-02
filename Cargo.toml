@@ -1,0 +1,39 @@
+[package]
+name = "laravel-netgsm"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+authors = ["Özkan Özcan"]
+description = "OzSuite: NetGSM SMS notification channel for Laravel Rust, with a framework-independent REST v2 client"
+repository = "https://github.com/ozkanozcan/laravel-netgsm-rust"
+documentation = "https://docs.rs/laravel-netgsm"
+readme = "README.md"
+keywords = ["laravel", "netgsm", "sms", "notifications", "ozsuite"]
+categories = ["web-programming", "api-bindings"]
+include = ["src/**", "examples/**", "tests/**", "Cargo.toml", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[features]
+default = ["laravel"]
+# The Laravel Rust integration: config section, service provider, notification channel and `netgsm:test`.
+laravel = ["dep:laravel-rust"]
+
+[dependencies]
+laravel-rust = { version = "0.1", default-features = false, optional = true }
+# Same date library as laravel-rust, used for the optional scheduled send time.
+jiff = { version = "0.2", default-features = false, features = ["std", "serde"] }
+# Same HTTP and TLS stack as laravel-rust, so applications compile one copy of each.
+reqwest = { version = "0.13", default-features = false, features = ["json", "rustls-no-provider"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tracing = "0.1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }
+wiremock = "0.6"
+
+[[example]]
+name = "notification"
+required-features = ["laravel"]
