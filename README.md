@@ -6,7 +6,7 @@
 REST v2 client you can use without the framework. It is the Rust counterpart of the PHP packages for NetGSM in
 Laravel, such as `laravel-notification-channels/netgsm` and `tarfin-labs/netgsm`.
 
-> **Beta notice.** Laravel Rust (`laravel-rust` 0.1.x and 0.2.x) is pre-1.0 and its API may change. All framework code in this
+> **Beta notice.** Laravel Rust (`laravel-rust` 0.1.x to 0.3.x) is pre-1.0 and its API may change. All framework code in this
 > crate lives in the `integration` module behind the `laravel` feature, so a framework change only touches that
 > layer. The client, message builder and phone normalization do not depend on the framework.
 
